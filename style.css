@@ -1,0 +1,262 @@
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* ================= LAYOUT ================= */
+
+.main-layout {
+    display: flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+    color: #00ffcc;
+    font-size: 22px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: rgba(0,255,204,0.2);
+    transform: translateX(6px);
+}
+
+.logout {
+    margin-top: 40px;
+    color: #ff4d4d !important;
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+    margin-left: 280px;
+    padding: 40px;
+    width: 100%;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HEADINGS ================= */
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #00f5ff, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    margin-top: 20px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* ================= CAMERA ================= */
+
+.camera-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.camera-feed {
+    width: 900px;
+    border-radius: 15px;
+    border: 3px solid #00ffcc;
+    box-shadow: 0 0 40px rgba(0,255,204,0.4);
+    transition: 0.3s;
+}
+
+.camera-feed:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 60px rgba(0,255,204,0.7);
+}
+
+/* ================= BUTTONS ================= */
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px 5px;
+}
+
+/* Primary */
+.btn-primary {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0,114,255,0.7);
+}
+
+/* Danger */
+.btn-danger {
+    background: linear-gradient(45deg, #ff1744, #d50000);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255,23,68,0.7);
+}
+
+/* ================= INPUTS ================= */
+
+input {
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    margin: 10px 0;
+    width: 300px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: center;
+}
+
+input:focus {
+    outline: none;
+    background: rgba(0,255,204,0.1);
+    box-shadow: 0 0 15px rgba(0,255,204,0.5);
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.login-body {
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 420px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #00f5ff, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 30px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0,114,255,0.7);
+}
+
+/* ================= RISK COLORS ================= */
+
+.risk-safe {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.risk-caution {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.risk-danger {
+    color: #ff1744;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { text-shadow: 0 0 5px #ff1744; }
+    50% { text-shadow: 0 0 20px #ff1744; }
+    100% { text-shadow: 0 0 5px #ff1744; }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .content {
+        margin-left: 220px;
+        padding: 20px;
+    }
+
+    .camera-feed {
+        width: 100%;
+    }
+
+    input {
+        width: 100%;
+    }
+}

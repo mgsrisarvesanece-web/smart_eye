@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PRISM SAFE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-layout">
+
+    {% if session.get("role") %}
+    <div class="sidebar">
+        <h2>🚨 PRISM SAFE</h2>
+
+        {% if session.get("role") == "authority" %}
+            <a href="/authority">📡 Dashboard</a>
+            <a href="/alerts">🚨 Alerts</a>
+            <a href="/logs">📊 Logs</a>
+            <a href="/settings">⚙ Settings</a>
+        {% endif %}
+
+        {% if session.get("role") == "user" %}
+            <a href="/user">🏠 Home</a>
+        {% endif %}
+
+        <a href="/logout" class="logout">🔓 Logout</a>
+    </div>
+    {% endif %}
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>
